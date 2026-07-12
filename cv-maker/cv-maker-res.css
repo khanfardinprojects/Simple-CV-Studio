@@ -1,0 +1,449 @@
+/* =========================================================
+   1 PRINT LAYOUT (PDF EXPORT)
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm 20mm 15mm 20mm !important;
+    }
+
+    .topbar,
+    .sidebar,
+    .form-panel,
+    footer {
+        display: none !important;
+    }
+
+    .cv-layout {
+        display: block !important;
+        height: auto !important;
+    }
+
+    .preview-panel {
+        display: block !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: none !important;
+    }
+
+    .a4-wrapper {
+        transform: none !important;
+        position: relative !important;
+        top: 0 !important;
+    }
+
+    .a4-paper {
+        width: 100%;
+        max-width: 794px;
+        margin: 0 auto;
+        padding: 0 !important;
+        box-shadow: none;
+        height: auto !important;
+    }
+
+}
+
+
+
+/* =========================================================
+   2 MOBILE DEVICES (max-width:768px)
+========================================================= */
+
+@media only screen and (max-width:768px) {
+
+
+    /* ---------- TOPBAR ---------- */
+
+    body {
+        position: relative;
+    }
+
+    .topbar {
+        padding: 12px 15px;
+        box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.363);
+        justify-content: space-between !important;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .font-style {
+        font-size: 19px;
+    }
+
+    .home-btn img {
+        width: 28px;
+    }
+
+    .act-btn {
+        border-radius: 10px;
+        width: 27px;
+        height: 29px;
+        padding: 0 5px;
+    }
+
+    .preview-overlay {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    /* ---------- MAIN LAYOUT ---------- */
+
+    .cv-layout {
+        position: relative;
+    }
+
+
+    /* ---------- PREVIEW PANEL ---------- */
+
+    .preview-panel {
+        display: none;
+    }
+
+
+    /* ---------- SIDEBAR ---------- */
+
+    .sidebar {
+        width: 50px;
+        display: none;
+    }
+
+    .sidebar ul {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+        top: -30px;
+    }
+
+    .sidebar ul li {
+        color: transparent;
+        width: 35px;
+        height: 40px;
+        border-radius: 100px;
+    }
+
+    /* Sidebar icons */
+
+    .sidebar ul li:first-child {
+        background-image: url(../assets/personal-svg.svg);
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 25px;
+    }
+
+    .sidebar ul li:nth-child(2) {
+        background-image: url(../assets/summary-svg.svg);
+        background-repeat: no-repeat;
+        background-size: 25px;
+        background-position: center center;
+    }
+
+    .sidebar ul li:nth-child(3) {
+        background-image: url(../assets/education-svg.svg);
+        background-repeat: no-repeat;
+        background-size: 25px;
+        background-position: center center;
+    }
+
+    .sidebar ul li:nth-child(4) {
+        background-image: url(../assets/work-exp-svg.svg);
+        background-repeat: no-repeat;
+        background-size: 25px;
+        background-position: center center;
+    }
+
+    .sidebar ul li:nth-child(5) {
+        background-image: url(../assets/skills-svg.svg);
+        background-repeat: no-repeat;
+        background-size: 25px;
+        background-position: center center;
+    }
+
+    .sidebar ul li:nth-child(6) {
+        background-image: url(../assets/language-svg.svg);
+        background-repeat: no-repeat;
+        background-size: 25px;
+        background-position: center center;
+    }
+
+    .sidebar ul li:nth-child(7) {
+        background-image: url(../assets/interest-svg.svg);
+        background-repeat: no-repeat;
+        background-size: 25px;
+        background-position: center center;
+    }
+
+
+    /* ---------- FORM PANEL ---------- */
+
+    .form-panel {
+        padding: 20px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .msg {
+        font-size: 11.5px;
+    }
+
+
+    /* ---------- ALERT ---------- */
+
+    .custom-alert {
+
+        top: 20px;
+
+        width: 70%;
+
+        min-width: auto;
+
+        padding: 8px 10px;
+
+        font-size: 12px;
+
+        border-radius: 10px;
+
+    }
+
+    /* ---------- FOOTER ---------- */
+
+    footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 12px;
+        padding: 10px;
+        background: rgba(210, 237, 250, 0.432);
+    }
+
+
+}
+
+
+
+/* =========================================================
+   3 TABLET DEVICES (769px – 1024px)
+========================================================= */
+
+@media (min-width:769px) and (max-width:1024px) {
+
+
+    /* ---------- PREVIEW BUTTON ---------- */
+
+    .preview-overlay {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 7px;
+        background: rgba(210, 237, 250, 0.432);
+    }
+
+    .mobile-preview-content .a4-paper {
+    transform: scale(0.5);
+    }
+
+    /* ---------- MAIN LAYOUT ---------- */
+
+    .cv-layout {
+        max-width: 100%;
+    }
+
+
+    /* ---------- SIDEBAR ---------- */
+
+    .sidebar {
+        width: 200px;
+        padding: 0 20px;
+    }
+
+    .sidebar li {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+
+    /* ---------- FORM PANEL ---------- */
+
+    .form-panel {
+        padding: 20px 100px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-card h2 {
+        font-size: 15px;
+    }
+
+
+    /* ---------- PREVIEW PANEL ---------- */
+
+    .preview-panel {
+        display: none;
+    }
+
+    /* ---------- ALERT ---------- */
+    .custom-alert {
+
+        top: 25px;
+
+        min-width: 200px;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   4 LAPTOP DEVICES (1025px – 1439px)
+========================================================= */
+
+@media (min-width:1025px) and (max-width:1439px) {
+
+
+    .cv-layout {
+        max-width: 1350px;
+        margin: 0 auto;
+    }
+
+
+    /* Sidebar */
+
+    .sidebar {
+        width: 150px;
+        padding: 0 15px;
+    }
+
+    .sidebar li {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+
+    /* Form */
+
+    .form-panel {
+        padding: 20px 50px;
+    }
+
+    .form-card {
+        padding: 25px;
+    }
+
+
+    /* Preview */
+
+    .preview-panel {
+        width: 500px;
+        border-left: 1px solid #e5e7eb;
+    }
+
+    .a4-wrapper {
+        transform: scale(.55);
+        transform-origin: top left;
+        position: relative;
+        left: 10px;
+    }
+
+    /* ---------- ALERT ---------- */
+    .custom-alert {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   5 LARGE SCREENS (1440px+)
+========================================================= */
+
+@media (min-width:1440px) {
+
+
+    /* Center entire builder */
+
+    .cv-layout {
+        max-width: 1600px;
+        margin: 15px 10px;
+        background: white;
+        border-radius: 5px;
+
+        box-shadow:
+            0 40px 80px rgba(15, 23, 42, .08),
+            0 20px 40px rgba(15, 23, 42, .05);
+
+        overflow: hidden;
+    }
+
+
+    /* Sidebar */
+
+    .sidebar li {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+
+    /* Form area */
+
+    .form-panel {
+        padding: 50px;
+        background: linear-gradient(to bottom, #ebf0ff, #eff7ff);
+    }
+
+    .form-card {
+        padding: 35px;
+    }
+
+    .form-card h2 {
+        font-size: 18px;
+    }
+
+    .form-card input,
+    .form-card textarea {
+        font-size: 15px;
+        padding: 12px 14px;
+    }
+
+
+    /* Preview panel */
+
+    .preview-panel {
+        width: 600px;
+        border-left: 1px solid #eef2f7;
+    }
+
+
+    /* Preview scaling */
+
+    .a4-wrapper {
+        transform: scale(.7);
+        transform-origin: top left;
+    }
+
+
+
+}
+
+
+
+
+

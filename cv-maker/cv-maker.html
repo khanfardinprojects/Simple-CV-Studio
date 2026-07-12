@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- META -->
+    <meta charset="UTF-8">
+    <title>SimpleCV Studio - CV Maker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="cv-maker.css">
+    <link rel="stylesheet" href="cv-maker-res.css">
+
+</head>
+
+<body>
+
+
+    <!-- =====================================================
+   TOP NAVBAR
+===================================================== -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            <strong>SimpleCV</strong><span class="font-style">Studio</span>
+        </div>
+
+        <div class="top-actions">
+
+            <div class="actions-2">
+
+                <!-- Mobile Preview -->
+                <button class="act-btn preview-overlay" id="mobilePreviewBtn" style="position: relative;">
+                    <img src="../assets/preview-cv-svg.svg" alt="" width="20">
+                </button>
+
+                <!-- Download CV -->
+                <button class="act-btn download-btn" id="downloadBtn" style="position: relative; z-index: 10;">
+                    <img src="../assets/download-cv-svg.svg" alt="" width="25">
+                </button>
+
+                <!-- Save Template -->
+                <button class="act-btn save-template-btn" id="saveTemplateBtn" style="position: relative; z-index: 10;">
+                    <img src="../assets/save-temp-svg.svg" alt="" width="20">
+                </button>
+
+                <!-- Back to Homepage -->
+                <button class="act-btn home-btn" id="homeBtn" style="position: relative; z-index: 10;">
+                    <img src="../assets/home-svg.svg" alt="" width="30">
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+   MAIN CV BUILDER LAYOUT
+===================================================== -->
+
+    <div class="cv-layout">
+
+
+        <!-- ================= SIDEBAR NAVIGATION ================= -->
+
+        <aside class="sidebar">
+
+            <ul>
+
+                <li data-target="personal" class="active">Personal Info</li>
+                <li data-target="summary">Summary</li>
+                <li data-target="education">Education</li>
+                <li data-target="experience">Experience</li>
+                <li data-target="skills">Skills</li>
+                <li data-target="languages">Languages</li>
+                <li data-target="interest">Interest</li>
+
+            </ul>
+
+        </aside>
+
+
+
+        <!-- ================= FORM PANEL ================= -->
+
+        <main class="form-panel">
+
+            <!-- NOTE MESSAGE -->
+            <div class="msg">
+                <p>
+                    <strong style="color: rgb(250, 28, 28);">Note:</strong>
+                    Your CV will be automatically formatted into pages when you download the PDF
+                </p>
+            </div>
+
+
+
+            <!-- PERSONAL INFO -->
+
+            <div class="form-card" id="personal">
+
+                <h2>Personal Information</h2>
+
+                <input type="text" id="fullName" placeholder="Full Name">
+                <input type="text" id="role" placeholder="Role Looking For">
+                <input type="text" id="phone" placeholder="Phone">
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="pin" placeholder="Address with Pin Code">
+                <input type="text" id="profile" placeholder="Profile Link (Optional)">
+
+            </div>
+
+
+
+            <!-- SUMMARY -->
+
+            <div class="form-card" id="summary">
+
+                <h2>Summary</h2>
+
+                <textarea id="summary" placeholder="Write professional summary here..."></textarea>
+
+            </div>
+
+
+
+            <!-- EDUCATION -->
+
+            <div class="form-card" id="education">
+
+                <h2>Education (Highest - Lowest Qualification)</h2>
+
+                <div id="educationContainer"></div>
+
+                <button class="add-btn" onclick="addEducation()">
+                    + Add Education
+                </button>
+
+            </div>
+
+
+
+            <!-- EXPERIENCE -->
+
+            <div class="form-card" id="experience">
+
+                <h2>Experience (Most Recent - Oldest)</h2>
+
+                <div id="experienceContainer"></div>
+
+                <button class="add-btn" onclick="addExperience()">
+                    + Add Experience
+                </button>
+
+            </div>
+
+
+
+            <!-- SKILLS -->
+
+            <div class="form-card" id="skills">
+
+                <h2>Skills</h2>
+
+                <div id="skillsContainer"></div>
+
+                <button class="add-btn" onclick="addSkillInput()">
+                    + Add Skill
+                </button>
+
+            </div>
+
+
+
+            <!-- LANGUAGES -->
+
+            <div class="form-card" id="languages">
+
+                <h2>Languages</h2>
+
+                <div id="languagesContainer"></div>
+
+                <button class="add-btn" onclick="addLanguageInput()">
+                    + Add Language
+                </button>
+
+            </div>
+
+
+
+            <!-- INTERESTS -->
+
+            <div class="form-card" id="interest">
+
+                <h2>Interest</h2>
+
+                <div id="interestContainer"></div>
+
+                <button class="add-btn" onclick="addInterestInput()">
+                    + Add Interest
+                </button>
+
+            </div>
+
+        </main>
+
+
+
+        <!-- ================= CV PREVIEW PANEL ================= -->
+
+        <section class="preview-panel">
+
+            <div class="a4-wrapper">
+
+                <div id="previewPages">
+
+                    <div class="a4-paper">
+
+
+                        <!-- CV HEADER -->
+
+                        <div class="cv-header" id="previewHeader">
+
+                            <div class="cv-header">
+
+                                <h1>David Johnson</h1>
+                                <h2>Marketing Specialist</h2>
+
+                                <div class="contact-row">
+
+                                    <span>+1234567890</span>
+                                    <span>email@example.com</span>
+                                    <span>San Francisco, CA</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- SUMMARY PREVIEW -->
+
+                        <div class="cv-section" id="previewSummary">
+
+                            <div class="cv-section">
+
+                                <h3>Summary</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+   FOOTER
+===================================================== -->
+
+    <footer>
+        <span>© 2026 SimpleCV Studio | Designed by Fardin Khan</span>
+    </footer>
+
+
+
+    <!-- =====================================================
+   MOBILE PREVIEW OVERLAY
+===================================================== -->
+
+    <div id="mobilePreviewOverlay" class="mobile-preview-overlay">
+
+        <div class="mobile-preview-content" id="mobilePreviewContent"></div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+    JAVASCRIPT
+    ===================================================== -->
+
+    <script src="cv-maker.js"></script>
+
+    <!-- =====================================================
+   CUSTOM ALERT
+===================================================== -->
+
+
+    <div id="customAlert" class="custom-alert"></div>
+
+
+    <script>
+
+        /* ================================
+           BASIC CODE PROTECTION
+        ================================ */
+
+        /* Disable Right Click */
+        document.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+        });
+
+        /* Disable Text Selection */
+        document.addEventListener("selectstart", function (e) {
+            e.preventDefault();
+        });
+
+        /* Disable Image Drag */
+        document.querySelectorAll("img").forEach(img => {
+            img.addEventListener("dragstart", function (e) {
+                e.preventDefault();
+            });
+        });
+
+        /* Block Developer Shortcut Keys */
+        document.addEventListener("keydown", function (e) {
+
+            /* F12 */
+            if (e.key === "F12") {
+                e.preventDefault();
+            }
+
+            /* Ctrl+Shift+I */
+            if (e.ctrlKey && e.shiftKey && e.key === "I") {
+                e.preventDefault();
+            }
+
+            /* Ctrl+Shift+J */
+            if (e.ctrlKey && e.shiftKey && e.key === "J") {
+                e.preventDefault();
+            }
+
+            /* Ctrl+Shift+C */
+            if (e.ctrlKey && e.shiftKey && e.key === "C") {
+                e.preventDefault();
+            }
+
+            /* Ctrl+U */
+            if (e.ctrlKey && e.key === "u") {
+                e.preventDefault();
+            }
+
+            /* F11 */
+            if (e.key === "F11") {
+                e.preventDefault();
+            }
+
+        });
+
+        /* Detect DevTools */
+        setInterval(function () {
+
+            if (
+                window.outerHeight - window.innerHeight > 200 ||
+                window.outerWidth - window.innerWidth > 200
+            ) {
+
+                document.body.innerHTML = `
+        <div style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:100vh;
+        font-family:sans-serif;
+        background:#f5f5f5;
+        ">
+            <h1>Access Denied</h1>
+        </div>
+        `;
+
+            }
+
+        }, 1000);
+
+        /* Console Warning */
+        console.clear();
+        console.log("%cSTOP!", "color:red;font-size:40px;font-weight:bold;");
+        console.log("%cThis is a browser feature intended for developers. Do not paste any code here.", "font-size:16px;");
+
+    </script>
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> -->
+</body>
+
+
+</html>

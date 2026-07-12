@@ -1,0 +1,521 @@
+/* =========================================================
+   1 GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* background: linear-gradient(135deg, #eef2ff, #f8fafc); */
+    background: linear-gradient(135deg, #d2dbf8, #eef2ff);
+    color: #1f2937;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+
+
+/* =========================================================
+   2 SCROLLBAR STYLING
+========================================================= */
+
+.preview-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+.preview-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.preview-panel::-webkit-scrollbar-thumb {
+    background: #335c8fa8;
+    border-radius: 2px;
+}
+
+.preview-panel::-webkit-scrollbar-thumb:hover {
+    background: #757d89;
+}
+
+.form-panel::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+/* =========================================================
+   3 TOPBAR (NAVIGATION)
+========================================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 28px;
+}
+
+.font-style {
+    font-family: "Gveret Levin", cursive;
+    font-weight: 400;
+    font-size: 24px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.actions-2 {
+    display: flex;
+    gap: 7px;
+    border-radius: 5px;
+}
+
+.act-btn {
+    border: solid grey 1px;
+    border-radius: 10px;
+    width: 35px;
+    height: 30px;
+    padding: 5px 10px;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+/* Button Hover Effects */
+
+.home-btn,
+.save-template-btn,
+.download-btn {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-btn:hover,
+.save-template-btn:hover,
+.download-btn:hover {
+    background: #cacbcc;
+    transition: all 0.3s ease-out;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    background: #c7d2fe;
+    border-radius: 50%;
+}
+
+
+
+/* =========================================================
+   4 MAIN CV BUILDER LAYOUT
+========================================================= */
+
+.cv-layout {
+    display: flex;
+    height: calc(100vh - 70px);
+    background: linear-gradient(to top, #eef2ff, #f8fafc);
+}
+
+
+
+/* =========================================================
+   5 SIDEBAR NAVIGATION
+========================================================= */
+
+.sidebar {
+    background: white;
+    padding: 0 20px;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar ul {
+    list-style: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.sidebar li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar li:hover {
+    background: #f3f4f6;
+}
+
+.sidebar li.active {
+    background: #e0e7ff;
+    font-weight: 500;
+}
+
+.save-btn {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+
+
+/* =========================================================
+   6 FORM PANEL
+========================================================= */
+
+.form-panel {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.msg {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 500;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-card h2 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+.form-card textarea {
+    min-height: 200px;
+    padding: 20px;
+    resize: none;
+}
+
+
+
+/* =========================================================
+   7 FORM UTILITIES
+========================================================= */
+
+.input-row {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.add-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    background: #e0e7ff;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.block {
+    border: 1.3px solid #b3b3b3;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+
+
+/* =========================================================
+   8 PREVIEW PANEL
+========================================================= */
+
+.preview-panel {
+    background: linear-gradient(135deg, #e8f3ffa6, #deecfca6);
+    height: 100%;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+
+
+/* =========================================================
+   9 A4 CV PREVIEW
+========================================================= */
+
+.a4-paper {
+    height: 1123px;
+    max-height: auto;
+    width: 794px;
+    background: white;
+    padding: 50px 60px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: visible;
+}
+
+
+
+/* =========================================================
+   10 CV HEADER
+========================================================= */
+
+.cv-header {
+    margin-bottom: 30px;
+}
+
+.cv-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.cv-header h2 {
+    font-size: 17px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.contact-row {
+    margin-top: 7px;
+    font-size: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    row-gap: 2px;
+}
+
+
+
+/* =========================================================
+   11 CV SECTIONS
+========================================================= */
+
+.cv-section {
+    margin-top: 25px;
+    word-break: break-word;
+}
+
+.cv-section h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 1px;
+}
+
+#previewSummary p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+}
+
+
+
+/* =========================================================
+   12 MOBILE PREVIEW OVERLAY
+========================================================= */
+
+.preview-overlay {
+    display: none;
+}
+
+.mobile-preview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+    z-index: 9999;
+}
+
+.mobile-preview-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-preview-content .a4-paper {
+    transform: scale(0.4);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+
+
+/* =========================================================
+   13 EXIT WARNING MODAL
+========================================================= */
+
+.exit-warning {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+    z-index: 9999;
+}
+
+.exit-warning.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.exit-box {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    width: 340px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.exit-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.exit-actions button {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#stayBtn {
+    background: #e5e7eb;
+}
+
+#leaveBtn {
+    background: #ef4444;
+    color: white;
+}
+
+
+/* =====================================
+CUSTOM ALERT (TOP MESSAGE)
+===================================== */
+
+.custom-alert {
+
+    position: fixed;
+
+    top: 30px;
+    left: 50%;
+
+    transform: translate(-50%, -30px);
+
+    min-width: 220px;
+    max-width: 90%;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+
+    text-align: center;
+
+    color: white;
+
+    opacity: 0;
+
+    transition: all 0.4s ease;
+
+    z-index: 3000;
+
+    pointer-events: none;
+}
+
+/* Show animation */
+
+.custom-alert.show {
+
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+
+}
+
+/* Error Alert */
+
+.alert-error {
+
+    background: #ef4444;
+
+}
+
+/* Success Alert */
+
+.alert-success {
+
+    background: #3b82f6;
+
+}
+
+
+/* =========================================================
+   14 FOOTER
+========================================================= */
+
+footer {
+    display: none;
+
+}
+
+
+

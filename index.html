@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+    <!-- =========================
+     META SETTINGS
+========================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =========================
+     PAGE TITLE
+========================== -->
+    <title>SimpleCV Studio</title>
+
+    <!-- =========================
+     GOOGLE FONTS
+========================== -->
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
+
+    <!-- =========================
+     MAIN STYLESHEETS
+========================== -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index-res.css">
+
+
+</head>
+
+<body>
+
+
+    <!-- =========================
+     INTRO SPLASH SCREEN
+     (Shown once per session)
+========================== -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-logo" id="introLogo">
+            SimpleCV<span class="font-style">Studio</span>
+        </div>
+    </div>
+
+
+
+    <!-- =========================
+     GLOBAL DARK OVERLAY
+     (Used when side panel opens)
+========================== -->
+    <div class="overlay" id="overlay"></div>
+
+
+
+    <!-- =========================
+     SIDE PROFILE PANEL
+     (User profile + settings)
+========================== -->
+    <div class="side-panel" id="sidePanel">
+
+        <!-- Panel Close Button -->
+        <div class="panel-header">
+            <span class="close-btn" id="closePanel">&times;</span>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="profile-section">
+            <div class="avatar">
+                <img src="../assets/profile-svg.svg" alt="Profile Avatar">
+            </div>
+            <h3 class="user-name">Username</h3>
+            <p class="user-email">user@gmail.com</p>
+        </div>
+
+        <!-- Divider -->
+        <div class="panel-divider"></div>
+
+        <!-- Panel Menu Options -->
+        <div class="panel-menu">
+            <button class="panel-btn">Coming Soon</button>
+            <button class="panel-btn">Coming Soon</button>
+            <button class="logout-btn">Coming Soon</button>
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+     NAVIGATION BAR
+========================== -->
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <div class="logo">
+            SimpleCV <span class="font-style" style="font-size: 22px;">Studio</span>
+        </div>
+
+        <!-- Profile Button -->
+        <div class="profile-btn" id="profileBtn">
+            <img src="../assets/profile-svg.svg" alt="" width="50">
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+     MAIN HERO SECTION
+========================== -->
+    <section class="main-container">
+
+
+        <!-- =========================
+         LEFT HERO CONTENT
+    ========================== -->
+        <div class="left-box">
+            <div class="left-content">
+
+                <!-- Badge -->
+                <div class="hero-badge">
+                    🚀 Trusted by job seekers
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="hero-title">
+                    Build Your Professional <span>CV</span> in Minutes
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="hero-subtitle">
+                    Create a clean, job-ready resume with live preview and instant PDF download.
+                </p>
+
+                <!-- Feature List -->
+                <ul class="hero-features">
+                    <li>✔ Live editing preview</li>
+                    <li>✔ Auto-formatted A4 layout</li>
+                    <li>✔ Instant PDF download</li>
+                </ul>
+
+                <!-- CTA Button -->
+                <button class="primary-btn" id="startCVBtn1">Start Building</button>
+
+            </div>
+        </div>
+
+
+
+        <!-- =========================
+         RIGHT DASHBOARD PANEL
+         (Login / Dashboard Rendered by JS)
+    ========================== -->
+        <div class="right-box">
+
+            <!-- Login Form Injected Here -->
+            <div id="authContainer"></div>
+
+            <!-- Templates Injected Here -->
+            <div id="templatesContainer"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+     FOOTER
+========================== -->
+    <footer>
+        © 2026 SimpleCV Studio | Designed by Fardin Khan
+    </footer>
+
+
+
+    <!-- =========================
+     CUSTOM ALERT SYSTEM
+     (Login / Error / Success)
+========================== -->
+    <div id="customAlert" class="custom-alert"></div>
+
+
+
+
+
+
+    <!-- =========================
+    TEMPLATE MANAGER OVERLAY
+    (Shows saved CV templates)
+========================== -->
+    <div class="templates-overlay" id="templatesOverlay">
+
+        <div class="templates-box" style="position: relative;">
+
+            <!-- Close Button -->
+            <button id="closeTemplates" style="margin: 5px 0; position: absolute; top: 10px; right: 15px;">
+                Close
+            </button>
+
+            <!-- Title -->
+            <h2>My Templates</h2>
+
+            <!-- Template Cards Rendered by JS -->
+            <div id="templatesList"></div>
+
+        </div>
+
+    </div>
+
+    <!-- CV Name Modal -->
+    <div id="cvNameModal" class="cv-name-overlay">
+
+        <div class="cv-name-box">
+
+            <h2>Create New CV</h2>
+            <p>Please enter the name of the CV holder</p>
+
+            <input type="text" id="cvHolderName" placeholder="Example: John Doe">
+
+            <div class="cv-name-actions">
+
+                <button id="cancelCVName" class="secondary-btn">
+                    Cancel
+                </button>
+
+                <button id="confirmCVName" class="primary-btn">
+                    Continue
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+     MAIN JAVASCRIPT FILE
+    ========================== -->
+    <script src="index.js"></script>
+
+</body>
+
+</html>
